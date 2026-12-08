@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Maya – Virtual Laboratory</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div id="toast" class="toast hidden">
+    <span id="toast-icon">🔬</span>
+    <span id="toast-msg">Pesan notifikasi</span>
+  </div>
+
+  <!-- ===== MODAL LOGIN ===== -->
+  <div id="modal-login" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-login')">&times;</button>
+      <div class="modal-logo">🔬</div>
+      <h2>Masuk ke Lab Maya</h2>
+      <p class="modal-sub">Lanjutkan perjalanan sains kamu</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email / Username</label>
+          <input type="text" id="login-user" placeholder="contoh: siswa@labmaya.id" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">Masuk</button>
+      </form>
+      <p class="modal-switch">Belum punya akun? <a href="#" onclick="switchModal('modal-login','modal-daftar')">Daftar sekarang</a></p>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DAFTAR ===== -->
+  <div id="modal-daftar" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-daftar')">&times;</button>
+      <div class="modal-logo">🧪</div>
+      <h2>Buat Akun Baru</h2>
+      <p class="modal-sub">Bergabunglah dengan ribuan siswa</p>
+      <form onsubmit="handleDaftar(event)">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" id="daftar-nama" placeholder="Nama kamu" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="daftar-email" placeholder="email@sekolah.id" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="daftar-pass" placeholder="Min. 6 karakter" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">Daftar Sekarang</button>
+      </form>
+      <p class="modal-switch">Sudah punya akun? <a href="#" onclick="switchModal('modal-daftar','modal-login')">Masuk di sini</a></p>
+    </div>
+  </div>
+
+  <!-- ===== MODAL SIMULASI ===== -->
+  <div id="modal-simulasi" class="modal-overlay hidden">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeModal('modal-simulasi')">&times;</button>
+      <div id="simulasi-content"></div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL KUIS ===== -->
+  <div id="modal-kuis" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-kuis')">&times;</button>
+      <div id="kuis-content"></div>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" onclick="showPage('home')">
+        <span class="logo-icon">🔬</span>
+        <span class="logo-text">Lab<span class="accent">Maya</span></span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#" class="nav-link active" data-page="home" onclick="showPage('home')">Home</a>
+        <a href="#" class="nav-link" data-page="eksperimen" onclick="showPage('eksperimen')">Eksperimen</a>
+        <a href="#" class="nav-link" data-page="laboratorium" onclick="showPage('laboratorium')">Laboratorium</a>
+        <a href="#" class="nav-link" data-page="panduan" onclick="showPage('panduan')">Panduan</a>
+        <a href="#" class="nav-link" data-page="tentang" onclick="showPage('tentang')">Tentang</a>
+        <a href="#" class="nav-link" data-page="riwayat" onclick="showPage('riwayat')">Riwayat</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-outline" onclick="openModal('modal-login')">Login</button>
+        <button class="btn-primary" onclick="openModal('modal-daftar')">Daftar</button>
+      </div>
+
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== WRAPPER SEMUA HALAMAN ===== -->
+  <main>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: HOME                                                     -->
+    <!-- ============================================================ -->
+    <section id="page-home" class="page active">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-bg-shapes">
+          <div class="shape shape-1"></div>
+          <div class="shape shape-2"></div>
+          <div class="shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge">🚀 Virtual Laboratory Platform</div>
+          <h1 class="hero-title">Explore Science<br /><span class="gradient-text">Without Limits!</span></h1>
+          <p class="hero-desc">Lab Maya menghadirkan pengalaman laboratorium virtual yang imersif. Lakukan simulasi eksperimen kimia, biologi, dan fisika kapan saja dan di mana saja tanpa batas.</p>
+          <div class="hero-btns">
+            <button class="btn-primary large" onclick="showPage('laboratorium')">🧪 Mulai Praktikum</button>
+            <button class="btn-ghost large" onclick="showPage('panduan')">📖 Lihat Panduan</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Eksperimen</span></div>
+            <div class="stat"><span class="stat-num">3</span><span class="stat-label">Laboratorium</span></div>
+            <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Gratis</span></div>
+          </div>
+        </div>
+        <div class="hero-illustration">
+          <div class="lab-scene">
+            <div class="flask flask-1">⚗️</div>
+            <div class="flask flask-2">🧫</div>
+            <div class="flask flask-3">🔭</div>
+            <div class="flask flask-4">💡</div>
+            <div class="flask flask-5">🧬</div>
+            <div class="lab-circle">
+              <div class="lab-inner">
+                <span class="lab-emoji">🔬</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-section">
+        <div class="container">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Cari eksperimen... (contoh: fotosintesis, listrik)" oninput="searchEksperimen()" />
+            <button class="search-clear" id="search-clear" onclick="clearSearch()" style="display:none">✕</button>
+          </div>
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+      </div>
+
+      <!-- Kategori Cepat -->
+      <div class="container section">
+        <h2 class="section-title">Kategori Laboratorium</h2>
+        <p class="section-sub">Pilih laboratorium yang sesuai dengan bidang sains yang ingin kamu pelajari</p>
+        <div class="lab-cards">
+          <div class="lab-card kimia" onclick="showLabDetail('kimia')">
+            <div class="lab-card-icon">⚗️</div>
+            <h3>Laboratorium Kimia</h3>
+            <p>Simulasikan reaksi kimia, campuran larutan, dan perubahan zat secara interaktif</p>
+            <div class="lab-card-footer">
+              <span class="lab-count">4 Eksperimen</span>
+              <span class="lab-arrow">→</span>
+            </div>
+          </div>
+          <div class="lab-card biologi" onclick="showLabDetail('biologi')">
+            <div class="lab-card-icon">🧬</div>
+            <h3>Laboratorium Biologi</h3>
+            <p>Amati sel, pelajari fotosintesis, dan eksplorasi kehidupan makhluk hidup</p>
+            <div class="lab-card-footer">
+              <span class="lab-count">4 Eksperimen</span>
+              <span class="lab-arrow">→</span>
+            </div>
+          </div>
+          <div class="lab-card fisika" onclick="showLabDetail('fisika')">
+            <div class="lab-card-icon">⚡</div>
+            <h3>Laboratorium Fisika</h3>
+            <p>Uji rangkaian listrik, gerak benda, dan hukum-hukum fisika secara virtual</p>
+            <div class="lab-card-footer">
+              <span class="lab-count">4 Eksperimen</span>
+              <span class="lab-arrow">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fitur Unggulan -->
+      <div class="features-section">
+        <div class="container section">
+          <h2 class="section-title">Mengapa Lab Maya?</h2>
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon">🎮</div>
+              <h4>Simulasi Interaktif</h4>
+              <p>Eksperimen berbasis animasi dan logika nyata</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">📝</div>
+              <h4>Kuis Otomatis</h4>
+              <p>Uji pemahaman setelah tiap eksperimen</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">📊</div>
+              <h4>Riwayat Praktikum</h4>
+              <p>Pantau perkembangan belajar kamu</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">📱</div>
+              <h4>Responsif</h4>
+              <p>Bisa diakses dari HP, tablet, maupun laptop</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🆓</div>
+              <h4>100% Gratis</h4>
+              <p>Semua fitur tersedia tanpa biaya apapun</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🏆</div>
+              <h4>Penilaian Instan</h4>
+              <p>Langsung tahu nilai dan koreksi jawaban</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: EKSPERIMEN                                               -->
+    <!-- ============================================================ -->
+    <section id="page-eksperimen" class="page">
+      <div class="page-hero purple">
+        <h1>🧪 Pilihan Eksperimen</h1>
+        <p>Pilih salah satu simulasi untuk memulai praktikum virtual kamu</p>
+      </div>
+      <div class="container section">
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterEksperimen('semua', this)">Semua</button>
+          <button class="filter-btn" onclick="filterEksperimen('kimia', this)">⚗️ Kimia</button>
+          <button class="filter-btn" onclick="filterEksperimen('biologi', this)">🧬 Biologi</button>
+          <button class="filter-btn" onclick="filterEksperimen('fisika', this)">⚡ Fisika</button>
+        </div>
+        <div class="eksperimen-grid" id="eksperimen-grid">
+          <!-- Di-render oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: LABORATORIUM                                             -->
+    <!-- ============================================================ -->
+    <section id="page-laboratorium" class="page">
+      <div class="page-hero blue">
+        <h1>🏛️ Pilihan Laboratorium</h1>
+        <p>Tiga laboratorium virtual siap untuk menerimamu</p>
+      </div>
+      <div class="container section">
+        <div class="lab-detail-cards">
+
+          <div class="lab-detail-card" id="detail-kimia">
+            <div class="lab-detail-header kimia-bg">
+              <span class="lab-detail-emoji">⚗️</span>
+              <div>
+                <h2>Laboratorium Kimia</h2>
+                <p>Simulasi reaksi dan senyawa kimia</p>
+              </div>
+            </div>
+            <div class="lab-detail-body">
+              <p>Di laboratorium kimia virtual ini, kamu dapat mempelajari berbagai reaksi kimia, sifat-sifat unsur, dan percobaan pencampuran larutan dengan aman tanpa risiko bahaya.</p>
+              <ul class="lab-exp-list">
+                <li onclick="startEksperimen('reaksi-kimia')">⚗️ Reaksi Kimia Asam-Basa</li>
+                <li onclick="startEksperimen('perubahan-wujud')">🧊 Perubahan Wujud Benda</li>
+                <li onclick="startEksperimen('indikator-ph')">🌈 Indikator pH</li>
+                <li onclick="startEksperimen('destilasi')">🫧 Destilasi Sederhana</li>
+              </ul>
+              <button class="btn-primary" onclick="filterAndGoToEksperimen('kimia')">Lihat Semua Eksperimen Kimia →</button>
+            </div>
+          </div>
+
+          <div class="lab-detail-card" id="detail-biologi">
+            <div class="lab-detail-header biologi-bg">
+              <span class="lab-detail-emoji">🧬</span>
+              <div>
+                <h2>Laboratorium Biologi</h2>
+                <p>Jelajahi makhluk hidup dan ekosistem</p>
+              </div>
+            </div>
+            <div class="lab-detail-body">
+              <p>Eksplorasi dunia biologi melalui pengamatan sel, proses fotosintesis, dan berbagai fenomena kehidupan menggunakan mikroskop virtual yang canggih.</p>
+              <ul class="lab-exp-list">
+                <li onclick="startEksperimen('fotosintesis')">🌿 Fotosintesis Tumbuhan</li>
+                <li onclick="startEksperimen('pengamatan-sel')">🔬 Pengamatan Sel</li>
+                <li onclick="startEksperimen('osmosis')">💧 Osmosis & Difusi</li>
+                <li onclick="startEksperimen('ekosistem')">🌍 Rantai Makanan</li>
+              </ul>
+              <button class="btn-primary" onclick="filterAndGoToEksperimen('biologi')">Lihat Semua Eksperimen Biologi →</button>
+            </div>
+          </div>
+
+          <div class="lab-detail-card" id="detail-fisika">
+            <div class="lab-detail-header fisika-bg">
+              <span class="lab-detail-emoji">⚡</span>
+              <div>
+                <h2>Laboratorium Fisika</h2>
+                <p>Uji hukum-hukum fisika secara virtual</p>
+              </div>
+            </div>
+            <div class="lab-detail-body">
+              <p>Simulasikan hukum Newton, rangkaian listrik, optika, dan berbagai fenomena fisika lainnya dengan alat-alat laboratorium virtual yang interaktif.</p>
+              <ul class="lab-exp-list">
+                <li onclick="startEksperimen('rangkaian-listrik')">💡 Rangkaian Listrik Sederhana</li>
+                <li onclick="startEksperimen('gerak-benda')">🎱 Gerak & Gaya</li>
+                <li onclick="startEksperimen('gelombang')">〰️ Gelombang & Bunyi</li>
+                <li onclick="startEksperimen('optika')">🔦 Optika & Cahaya</li>
+              </ul>
+              <button class="btn-primary" onclick="filterAndGoToEksperimen('fisika')">Lihat Semua Eksperimen Fisika →</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: PANDUAN                                                  -->
+    <!-- ============================================================ -->
+    <section id="page-panduan" class="page">
+      <div class="page-hero green">
+        <h1>📖 Panduan Penggunaan</h1>
+        <p>Ikuti langkah-langkah berikut untuk menggunakan Lab Maya dengan optimal</p>
+      </div>
+      <div class="container section">
+        <div class="panduan-grid">
+          <div class="panduan-steps">
+            <div class="step-card" onclick="toggleStep(this)">
+              <div class="step-header">
+                <div class="step-num">01</div>
+                <div class="step-title">
+                  <h3>Buat Akun atau Login</h3>
+                  <span class="step-toggle">▼</span>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Klik tombol <strong>Daftar</strong> di pojok kanan atas untuk membuat akun baru. Isi nama, email, dan password kamu. Jika sudah punya akun, klik <strong>Login</strong>.</p>
+                <div class="step-tip">💡 Tip: Gunakan email sekolah agar mudah diingat</div>
+              </div>
+            </div>
+            <div class="step-card" onclick="toggleStep(this)">
+              <div class="step-header">
+                <div class="step-num">02</div>
+                <div class="step-title">
+                  <h3>Pilih Laboratorium</h3>
+                  <span class="step-toggle">▼</span>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Buka menu <strong>Laboratorium</strong> dan pilih kategori: Kimia, Biologi, atau Fisika sesuai mata pelajaran yang sedang kamu pelajari.</p>
+                <div class="step-tip">💡 Tip: Kamu juga bisa pakai fitur pencarian di halaman utama</div>
+              </div>
+            </div>
+            <div class="step-card" onclick="toggleStep(this)">
+              <div class="step-header">
+                <div class="step-num">03</div>
+                <div class="step-title">
+                  <h3>Mulai Simulasi Eksperimen</h3>
+                  <span class="step-toggle">▼</span>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Klik eksperimen yang ingin dilakukan. Ikuti instruksi di layar, klik tombol aksi yang tersedia, dan amati hasilnya dengan seksama.</p>
+                <div class="step-tip">💡 Tip: Baca teori singkat di awal simulasi sebelum memulai</div>
+              </div>
+            </div>
+            <div class="step-card" onclick="toggleStep(this)">
+              <div class="step-header">
+                <div class="step-num">04</div>
+                <div class="step-title">
+                  <h3>Ikuti Kuis Penilaian</h3>
+                  <span class="step-toggle">▼</span>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Setelah simulasi selesai, klik tombol <strong>Ikuti Kuis</strong>. Jawab pertanyaan yang muncul. Nilaimu akan langsung ditampilkan beserta pembahasan jawaban.</p>
+                <div class="step-tip">💡 Tip: Perhatikan animasi simulasi untuk membantu menjawab kuis</div>
+              </div>
+            </div>
+            <div class="step-card" onclick="toggleStep(this)">
+              <div class="step-header">
+                <div class="step-num">05</div>
+                <div class="step-title">
+                  <h3>Cek Riwayat Praktikum</h3>
+                  <span class="step-toggle">▼</span>
+                </div>
+              </div>
+              <div class="step-body">
+                <p>Buka menu <strong>Riwayat</strong> untuk melihat seluruh eksperimen yang pernah kamu lakukan beserta nilai kuis dan tanggal pelaksanaannya.</p>
+                <div class="step-tip">💡 Tip: Ulangi eksperimen yang nilainya rendah untuk meningkatkan pemahaman</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panduan-info">
+            <div class="info-card">
+              <h3>🎯 Tujuan Pembelajaran</h3>
+              <ul>
+                <li>Memahami konsep sains melalui praktik langsung</li>
+                <li>Mengembangkan keterampilan observasi ilmiah</li>
+                <li>Menyiapkan diri untuk praktikum di lab nyata</li>
+                <li>Belajar mandiri kapan saja dan di mana saja</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3>⚙️ Persyaratan Sistem</h3>
+              <ul>
+                <li>Browser: Chrome, Firefox, Safari, Edge terbaru</li>
+                <li>Koneksi internet stabil</li>
+                <li>JavaScript harus aktif di browser</li>
+                <li>Resolusi layar minimum 360px</li>
+              </ul>
+            </div>
+            <div class="info-card faq">
+              <h3>❓ FAQ</h3>
+              <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q">Apakah Lab Maya benar-benar gratis? <span>▼</span></div>
+                <div class="faq-a">Ya! Semua eksperimen, kuis, dan fitur di Lab Maya sepenuhnya gratis untuk pelajar Indonesia.</div>
+              </div>
+              <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q">Apakah bisa diakses dari HP? <span>▼</span></div>
+                <div class="faq-a">Tentu! Lab Maya dirancang responsif dan berfungsi optimal di smartphone, tablet, maupun komputer.</div>
+              </div>
+              <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q">Apakah nilai kuis disimpan? <span>▼</span></div>
+                <div class="faq-a">Nilai dan riwayat praktikum disimpan di perangkatmu (localStorage) sehingga tersedia selama kamu menggunakan browser yang sama.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: TENTANG                                                  -->
+    <!-- ============================================================ -->
+    <section id="page-tentang" class="page">
+      <div class="page-hero orange">
+        <h1>🏫 Tentang Lab Maya</h1>
+        <p>Mengenal lebih jauh platform laboratorium virtual untuk pelajar Indonesia</p>
+      </div>
+      <div class="container section">
+        <div class="tentang-grid">
+          <div class="tentang-main">
+            <div class="tentang-card">
+              <h2>Apa itu Lab Maya?</h2>
+              <p>Lab Maya (Virtual Laboratory) adalah platform pembelajaran laboratorium virtual berbasis web yang dirancang khusus untuk siswa SMP dan SMA di Indonesia. Platform ini memungkinkan siswa melakukan simulasi eksperimen sains secara interaktif tanpa membutuhkan peralatan fisik.</p>
+              <p>Dengan Lab Maya, keterbatasan fasilitas laboratorium di sekolah bukan lagi penghalang bagi siswa untuk memahami konsep-konsep sains secara praktis dan mendalam.</p>
+            </div>
+            <div class="tentang-card">
+              <h2>🎯 Tujuan Lab Maya</h2>
+              <div class="tujuan-list">
+                <div class="tujuan-item">
+                  <span class="tujuan-icon">🌟</span>
+                  <div>
+                    <h4>Meningkatkan Pemahaman Sains</h4>
+                    <p>Membantu siswa memahami konsep abstrak melalui visualisasi dan simulasi interaktif yang menarik.</p>
+                  </div>
+                </div>
+                <div class="tujuan-item">
+                  <span class="tujuan-icon">🛡️</span>
+                  <div>
+                    <h4>Praktikum yang Aman</h4>
+                    <p>Menghilangkan risiko kecelakaan laboratorium sambil tetap memberikan pengalaman belajar yang bermakna.</p>
+                  </div>
+                </div>
+                <div class="tujuan-item">
+                  <span class="tujuan-icon">🌐</span>
+                  <div>
+                    <h4>Akses Merata</h4>
+                    <p>Menjamin setiap siswa, di manapun berada, mendapat akses ke fasilitas laboratorium yang setara.</p>
+                  </div>
+                </div>
+                <div class="tujuan-item">
+                  <span class="tujuan-icon">📈</span>
+                  <div>
+                    <h4>Mendukung Kurikulum Merdeka</h4>
+                    <p>Selaras dengan semangat Kurikulum Merdeka yang mendorong pembelajaran berbasis proyek dan eksplorasi mandiri.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tentang-side">
+            <div class="tentang-card stat-card">
+              <h3>📊 Statistik Platform</h3>
+              <div class="platform-stats">
+                <div class="p-stat"><span class="p-stat-num">12+</span><span>Eksperimen Virtual</span></div>
+                <div class="p-stat"><span class="p-stat-num">3</span><span>Kategori Lab</span></div>
+                <div class="p-stat"><span class="p-stat-num">30+</span><span>Soal Kuis</span></div>
+                <div class="p-stat"><span class="p-stat-num">∞</span><span>Percobaan Gratis</span></div>
+              </div>
+            </div>
+            <div class="tentang-card team-card">
+              <h3>👩‍💻 Tim Pengembang</h3>
+              <div class="team-member">
+                <div class="member-avatar">👩‍🔬</div>
+                <div>
+                  <strong>Tim Lab Maya</strong>
+                  <span>Siswa PPLG – SMK Negeri</span>
+                </div>
+              </div>
+              <p style="margin-top:1rem;font-size:0.9rem;color:var(--text-secondary)">Lab Maya dikembangkan sebagai proyek akhir siswa jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) sebagai wujud kontribusi nyata di bidang teknologi pendidikan.</p>
+            </div>
+            <div class="tentang-card contact-card">
+              <h3>📬 Kontak</h3>
+              <p>📧 labmaya@sekolah.id</p>
+              <p>📱 @labmaya_official</p>
+              <p>🌐 labmaya.vercel.app</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: RIWAYAT                                                  -->
+    <!-- ============================================================ -->
+    <section id="page-riwayat" class="page">
+      <div class="page-hero dark">
+        <h1>📊 Riwayat Praktikum</h1>
+        <p>Pantau perjalanan belajar sains kamu</p>
+      </div>
+      <div class="container section">
+        <div class="riwayat-header">
+          <div class="riwayat-summary" id="riwayat-summary"></div>
+          <button class="btn-outline danger" onclick="clearRiwayat()">🗑️ Hapus Riwayat</button>
+        </div>
+        <div id="riwayat-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">🔬</span>
+          <span class="logo-text">Lab<span class="accent">Maya</span></span>
+          <p>Platform laboratorium virtual untuk pelajar Indonesia</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigasi</h4>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('eksperimen')">Eksperimen</a>
+          <a href="#" onclick="showPage('laboratorium')">Laboratorium</a>
+          <a href="#" onclick="showPage('panduan')">Panduan</a>
+        </div>
+        <div class="footer-links">
+          <h4>Info</h4>
+          <a href="#" onclick="showPage('tentang')">Tentang Kami</a>
+          <a href="#" onclick="showPage('riwayat')">Riwayat</a>
+          <a href="#" onclick="openModal('modal-login')">Login</a>
+          <a href="#" onclick="openModal('modal-daftar')">Daftar</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Lab Maya – Virtual Laboratory. Dibuat dengan ❤️ oleh Siswa PPLG</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
